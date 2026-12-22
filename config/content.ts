@@ -36,6 +36,15 @@ export interface TechStack {
   technologies: string[]
 }
 
+export interface ProductSlide {
+  label: string
+  caption: string
+  src: string
+  alt: string
+  // Parte de la captura que se ve en el celular, donde se recorta para que se lea
+  mobilePosition: string
+}
+
 export interface Product {
   name: string
   tagline: string
@@ -45,7 +54,7 @@ export interface Product {
   statusLabel: string
   url?: string
   linkLabel?: string
-  image?: { src: string; alt: string; width: number; height: number }
+  slides?: ProductSlide[]
 }
 
 export interface AboutSection {
@@ -235,12 +244,37 @@ export const products: Product[] = [
     statusLabel: 'Producto propio',
     url: 'https://bourgi.app',
     linkLabel: 'Conocer Bourgi',
-    image: {
-      src: '/images/productos/bourgi-dashboard.webp',
-      alt: 'Panel principal de Bourgi con las citas del día, la caja y las internaciones activas',
-      width: 1440,
-      height: 689,
-    },
+    // Capturas de 1440x900 o de la misma proporción (16:10)
+    slides: [
+      {
+        label: 'Agenda',
+        caption: 'Los turnos del día por profesional, con reservas online y avisos de alergias.',
+        src: '/images/productos/bourgi-agenda.webp',
+        alt: 'Agenda diaria de Bourgi con los turnos de tres profesionales',
+        mobilePosition: '35% 0',
+      },
+      {
+        label: 'Pacientes',
+        caption: 'La ficha de cada paciente, con alergias, peso, signos y estado de cuenta.',
+        src: '/images/productos/bourgi-paciente.webp',
+        alt: 'Ficha de un paciente en Bourgi con sus alergias y la evolución del peso',
+        mobilePosition: '35% 0',
+      },
+      {
+        label: 'Consulta con IA',
+        caption: 'El veterinario dicta la consulta, la IA arma el borrador y él lo revisa.',
+        src: '/images/productos/bourgi-consulta-ia.webp',
+        alt: 'Nueva consulta en Bourgi con dictado por voz y copiloto de IA',
+        mobilePosition: '35% 0',
+      },
+      {
+        label: 'Caja',
+        caption: 'Movimientos, medios de pago y cobros pendientes en una sola pantalla.',
+        src: '/images/productos/bourgi-caja.webp',
+        alt: 'Caja diaria de Bourgi con los movimientos y los cobros pendientes',
+        mobilePosition: '35% 0',
+      },
+    ],
   },
   {
     name: 'Software para consultorios',
