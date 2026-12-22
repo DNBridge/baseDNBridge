@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import Products from '@/components/Products'
 import Features from '@/components/Features'
 import Services from '@/components/Services'
 import Technologies from '@/components/Technologies'
@@ -26,6 +27,7 @@ export default function Home() {
       <main className="overflow-x-hidden">
         <Header />
         <Hero />
+        <Products />
         <Features />
         <Services />
         <Technologies />

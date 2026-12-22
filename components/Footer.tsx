@@ -11,7 +11,7 @@ const FOOTER_LINKS = {
     { label: 'Backend & APIs', href: '#servicios' },
     { label: 'UI/UX Design', href: '#servicios' },
     { label: 'DevOps & Cloud', href: '#servicios' },
-    { label: 'Productos Propios', href: '#servicios' },
+    { label: 'Productos Propios', href: '#productos' },
   ],
   empresa: [
     { label: 'Sobre Nosotros', href: '#nosotros' },

@@ -30,7 +30,6 @@ export const seoConfig = {
   ],
   locale: 'es_AR',
   language: 'es',
-  twitterHandle: '@dnbridge',
   ogImage: {
     path: '/images/dnbridge-logo.png',
     width: 1200,
@@ -99,8 +98,6 @@ export function buildRootMetadata(overrides?: Metadata): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      site: seoConfig.twitterHandle,
-      creator: seoConfig.twitterHandle,
       title: seoConfig.defaultTitle,
       description: seoConfig.defaultDescription,
       images: [ogImageUrl],

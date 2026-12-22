@@ -8,6 +8,7 @@ import { useActiveSection } from '@/hooks/useActiveSection'
 import { heroContent } from '@/config/content'
 
 const NAV_ITEMS = [
+  { id: 'productos', label: 'Productos' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'tecnologias', label: 'Tecnologías' },
   { id: 'nosotros', label: 'Nosotros' },

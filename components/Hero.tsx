@@ -8,8 +8,8 @@ import { heroContent } from '@/config/content'
 export default function Hero() {
   const { isOpen, openModal, closeModal, submitContact } = useContactModal()
 
-  const scrollToServices = () => {
-    document.getElementById('servicios')?.scrollIntoView({ behavior: 'smooth' })
+  const scrollToProducts = () => {
+    document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -31,16 +31,16 @@ export default function Hero() {
       />
 
       <div className="container-custom relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <span className="section-badge mb-6 animate-fade-in-down">
             {heroContent.badge}
           </span>
 
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-[1.1] animate-fade-in-up">
-            {heroContent.title.before}{' '}
-            <span className="gradient-text">{heroContent.title.highlight}</span>
-            <br className="hidden sm:block" />
-            {' '}{heroContent.title.after}
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-[1.1] animate-fade-in-up">
+            {heroContent.title.before}
+            <br className="hidden sm:block" />{' '}
+            <span className="gradient-text">{heroContent.title.highlight}</span>{' '}
+            {heroContent.title.after}
           </h1>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6 animate-fade-in-up">
@@ -65,7 +65,7 @@ export default function Hero() {
               {heroContent.cta.primary.label}
               <Icon name={heroContent.cta.primary.icon} className="ml-2 w-4 h-4" />
             </button>
-            <button onClick={scrollToServices} className="btn-secondary">
+            <button onClick={scrollToProducts} className="btn-secondary">
               {heroContent.cta.secondary.label}
               <Icon name={heroContent.cta.secondary.icon} className="ml-2 w-4 h-4" />
             </button>

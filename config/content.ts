@@ -36,6 +36,18 @@ export interface TechStack {
   technologies: string[]
 }
 
+export interface Product {
+  name: string
+  tagline: string
+  description: string
+  highlights: string[]
+  status: 'live' | 'coming-soon'
+  statusLabel: string
+  url?: string
+  linkLabel?: string
+  image?: { src: string; alt: string; width: number; height: number }
+}
+
 export interface AboutSection {
   title: string
   content: string[]
@@ -51,12 +63,12 @@ export interface HeroHighlight {
 export const heroContent = {
   badge: 'Consulta gratuita',
   title: {
-    before: 'Desarrollamos el',
-    highlight: 'software que escala',
-    after: 'con tu negocio',
+    before: 'Creamos nuestro propio SaaS.',
+    highlight: 'Ahora creemos',
+    after: 'el tuyo',
   },
   subtitle:
-    'MVPs, plataformas web, apps móviles e integraciones — desde la idea hasta producción, con metodología ágil y entregas concretas.',
+    'Somos el equipo detrás de Bourgi, el sistema de gestión para clínicas veterinarias. Con esa experiencia desarrollamos plataformas web, apps móviles e integraciones a medida.',
   pills: ['Producto propio', 'Desarrollo a demanda'],
   cta: {
     primary: {
@@ -64,7 +76,7 @@ export const heroContent = {
       shortLabel: 'Consulta',
       icon: 'fas fa-calendar-check',
     },
-    secondary: { label: 'Ver servicios', icon: 'fas fa-arrow-right' },
+    secondary: { label: 'Ver nuestros productos', icon: 'fas fa-arrow-right' },
   },
   trustNote: 'Sin compromiso',
   highlights: [
@@ -203,6 +215,41 @@ export const faqs: FAQItem[] = [
   {
     question: '¿Qué calidad puedo esperar del código y la entrega?',
     answer: qualityFaqAnswer(),
+  },
+]
+
+// Productos propios
+export const products: Product[] = [
+  {
+    name: 'Bourgi',
+    tagline: 'Gestión para clínicas veterinarias, con IA clínica',
+    description:
+      'Reúne en un solo lugar el trabajo diario de la clínica. Lo diseñamos y desarrollamos de punta a punta, con experiencia veterinaria dentro del equipo.',
+    highlights: [
+      'Agenda e historias clínicas',
+      'Internación, inventario y caja',
+      'Facturación electrónica ARCA',
+      'Asistente con IA que arma borradores y el veterinario confirma',
+    ],
+    status: 'live',
+    statusLabel: 'Producto propio',
+    url: 'https://bourgi.app',
+    linkLabel: 'Conocer Bourgi',
+    image: {
+      src: '/images/productos/bourgi-dashboard.webp',
+      alt: 'Panel principal de Bourgi con las citas del día, la caja y las internaciones activas',
+      width: 1440,
+      height: 689,
+    },
+  },
+  {
+    name: 'Software para consultorios',
+    tagline: 'Gestión para consultorios y centros de salud',
+    description:
+      'Estamos llevando lo que aprendimos con Bourgi a la salud humana: agenda, historia clínica, cobros y portal del paciente.',
+    highlights: [],
+    status: 'coming-soon',
+    statusLabel: 'Próximamente',
   },
 ]
 

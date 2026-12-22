@@ -3,6 +3,10 @@ import { z } from 'zod'
 import { RateLimiterMemory } from 'rate-limiter-flexible'
 import { prisma } from '@/lib/prisma'
 import { sendLeadNotificationEmail, sendConfirmationEmailToLead } from '@/lib/email'
+import { companyConfig } from '@/config/company'
+
+// Margen para esperar el email cuando falla la base de datos
+export const maxDuration = 45
 
 // Schema de validación
 const contactSchema = z.object({
@@ -80,65 +84,57 @@ export async function POST(request: NextRequest) {
       lead = null
     }
 
-    // Enviar emails - esperamos un poco para que se completen antes de retornar
-    const emailPromises = Promise.all([
-      sendLeadNotificationEmail({
-        name: validatedData.name,
-        email: validatedData.email,
-        phone: validatedData.phone,
-        company: validatedData.company,
-        projectType: validatedData.projectType,
-        message: validatedData.message,
-        budget: validatedData.budget,
-      })
-        .then((result) => {
-          if (result) {
-            console.log('[CONTACT API] ✅ Email de notificación enviado exitosamente:', result.messageId)
-          } else {
-            console.warn('[CONTACT API] ⚠️ Email de notificación retornó null (transporter no disponible)')
-          }
-          return result
-        })
-        .catch((error) => {
-          console.error('[CONTACT API] ❌ Error al enviar email de notificación:', error)
-          return null
-        }),
-      sendConfirmationEmailToLead({
-        name: validatedData.name,
-        email: validatedData.email,
-        phone: validatedData.phone,
-        company: validatedData.company,
-        projectType: validatedData.projectType,
-        message: validatedData.message,
-        budget: validatedData.budget,
-      })
-        .then((result) => {
-          if (result) {
-            console.log('[CONTACT API] ✅ Email de confirmación enviado exitosamente:', result.messageId)
-          } else {
-            console.warn('[CONTACT API] ⚠️ Email de confirmación retornó null (transporter no disponible)')
-          }
-          return result
-        })
-        .catch((error) => {
-          console.error('[CONTACT API] ❌ Error al enviar email de confirmación:', error)
-          return null
-        }),
-    ]).catch((error) => {
-      console.error('[CONTACT API] ❌ Error crítico en el proceso de emails:', error)
-      return [null, null]
-    })
+    const emailData = {
+      name: validatedData.name,
+      email: validatedData.email,
+      phone: validatedData.phone,
+      company: validatedData.company,
+      projectType: validatedData.projectType,
+      message: validatedData.message,
+      budget: validatedData.budget,
+    }
 
-    // 🎯 Esperar máximo 3 segundos para que los emails se envíen
-    // Si tardan más, retornamos igual para no hacer la respuesta muy lenta
-    const timeoutPromise = new Promise((resolve) => {
-      setTimeout(() => resolve([null, null]), 3000)
-    })
+    // Devuelve true solo si el email al equipo salió de verdad
+    const notifyTeam = async (): Promise<boolean> => {
+      try {
+        const result = await sendLeadNotificationEmail(emailData)
+        return Boolean(result)
+      } catch (error) {
+        console.error('[CONTACT API] Error al enviar email de notificación:', error)
+        return false
+      }
+    }
 
-    try {
-      await Promise.race([emailPromises, timeoutPromise])
-    } catch (error) {
-      console.error('[CONTACT API] Error inesperado esperando emails:', error)
+    const confirmToLead = async (): Promise<void> => {
+      try {
+        await sendConfirmationEmailToLead(emailData)
+      } catch (error) {
+        console.error('[CONTACT API] Error al enviar email de confirmación:', error)
+      }
+    }
+
+    if (lead) {
+      // El lead ya está guardado: esperamos los emails 3 segundos como máximo
+      await Promise.race([
+        Promise.all([notifyTeam(), confirmToLead()]),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ])
+    } else {
+      // Sin base de datos, el email al equipo es la única copia del lead:
+      // hay que esperar el resultado y avisar al visitante si tampoco salió.
+      const notified = await notifyTeam()
+
+      if (!notified) {
+        console.error('[CONTACT API] Lead perdido: fallaron la base de datos y el email')
+        return NextResponse.json(
+          {
+            message: `No pudimos recibir tu mensaje. Por favor escribinos a ${companyConfig.email}.`,
+          },
+          { status: 503 }
+        )
+      }
+
+      await confirmToLead()
     }
 
     return NextResponse.json(

@@ -27,9 +27,7 @@ export const companyConfig: CompanyConfig = {
   address2: 'Bombhinas,SC Brasil',
   socialMedia: {
     linkedin: 'https://linkedin.com/company/dnbridge',
-    twitter: 'https://twitter.com/dnbridge',
     github: 'https://github.com/dnbridge',
-    instagram: 'https://instagram.com/dnbridge',
   },
 }
 

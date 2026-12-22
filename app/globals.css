@@ -7,6 +7,7 @@
     scroll-behavior: smooth;
   }
 
+  [id='productos'],
   [id='servicios'],
   [id='tecnologias'],
   [id='nosotros'],
