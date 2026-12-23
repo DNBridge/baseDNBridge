@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
       await rateLimiter.consume(clientIP)
     } catch {
       return NextResponse.json(
-        { message: 'Demasiadas solicitudes. Por favor intenta más tarde.' },
+        { message: 'Demasiadas solicitudes. Por favor intentá más tarde.' },
         { status: 429 }
       )
     }
@@ -139,7 +139,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        message: '¡Gracias por contactarnos! Nos pondremos en contacto contigo pronto.',
+        message: '¡Gracias por contactarnos! Te respondemos pronto.',
         success: true,
         leadId: lead?.id,
       },
@@ -155,7 +155,7 @@ export async function POST(request: NextRequest) {
 
     console.error('Error en API de contacto:', error)
     return NextResponse.json(
-      { message: 'Error al procesar la solicitud. Por favor intenta más tarde.' },
+      { message: 'Error al procesar la solicitud. Por favor intentá más tarde.' },
       { status: 500 }
     )
   }

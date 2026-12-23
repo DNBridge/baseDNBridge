@@ -12,7 +12,7 @@ const contactSchema = z.object({
   email: z.string().email('Email inválido'),
   phone: z.string().optional(),
   company: z.string().optional(),
-  projectType: z.string().min(3, 'Por favor especifica el tipo de proyecto (mínimo 3 caracteres)'),
+  projectType: z.string().min(3, 'Contanos qué tipo de proyecto es (mínimo 3 caracteres)'),
   message: z.string().min(10, 'El mensaje debe tener al menos 10 caracteres'),
   budget: z.string().optional(),
   website: z.string().max(0, 'Este campo debe estar vacío').optional(),
@@ -56,7 +56,7 @@ export default function ContactForm({ onSubmit, onSuccess }: ContactFormProps) {
     } catch (error) {
       const errorMessage = error instanceof Error 
         ? error.message 
-        : 'Error al enviar el formulario. Por favor intenta de nuevo.'
+        : 'Error al enviar el formulario. Por favor intentá de nuevo.'
       
       setSubmitError(errorMessage)
       
@@ -118,7 +118,7 @@ export default function ContactForm({ onSubmit, onSuccess }: ContactFormProps) {
             id="phone"
             {...register('phone')}
             className="w-full px-4 py-3 rounded-lg border-2 border-medium-gray focus:border-primary-blue focus:outline-none focus:ring-2 focus:ring-primary-blue/20 text-black"
-            placeholder="+1 (234) 567-890"
+            placeholder="+54 9 351 123-4567"
           />
         </div>
         <div>
@@ -164,7 +164,7 @@ export default function ContactForm({ onSubmit, onSuccess }: ContactFormProps) {
           className={`w-full px-4 py-3 rounded-lg border-2 transition-colors resize-none text-black ${
             errors.message ? 'border-red-500' : 'border-medium-gray focus:border-primary-blue'
           } focus:outline-none focus:ring-2 focus:ring-primary-blue/20`}
-          placeholder="Cuéntanos sobre tu proyecto..."
+          placeholder="Contanos sobre tu proyecto..."
         />
         {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>}
       </div>

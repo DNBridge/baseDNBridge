@@ -48,7 +48,7 @@ export default function Hero() {
               <span
                 key={pill}
                 className={`px-4 py-1.5 rounded-full text-sm font-semibold text-white ${
-                  index === 0 ? 'bg-accent-orange' : 'bg-primary-blue'
+                  index === 0 ? 'bg-accent-orange-strong' : 'bg-primary-blue'
                 }`}
               >
                 {pill}

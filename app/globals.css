@@ -44,7 +44,7 @@
 
   .section-badge {
     @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider
-      bg-accent-orange text-white border border-accent-orange/80;
+      bg-accent-orange-strong text-white border border-accent-orange-strong;
   }
 
   .gradient-text {
@@ -67,9 +67,9 @@
   }
 
   .btn-primary {
-    @apply relative overflow-hidden bg-accent-orange text-white
+    @apply relative overflow-hidden bg-accent-orange-strong text-white
       px-8 py-3.5 rounded-xl font-bold text-base transition-all duration-300
-      hover:bg-[#E55300] hover:shadow-lg hover:shadow-accent-orange/40 hover:-translate-y-0.5 active:scale-[0.98];
+      hover:bg-[#B84200] hover:shadow-lg hover:shadow-accent-orange/40 hover:-translate-y-0.5 active:scale-[0.98];
   }
 
   .btn-secondary {

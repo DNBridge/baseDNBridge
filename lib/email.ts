@@ -167,14 +167,14 @@ function generateConfirmationEmailText(leadData: LeadEmailData): string {
 
 Hola ${leadData.name},
 
-Gracias por contactar a DNBridge. Hemos recibido tu solicitud y nos pondremos en contacto contigo pronto.
+Gracias por contactar a DNBridge. Hemos recibido tu solicitud y te respondemos pronto.
 
 Tipo de proyecto: ${leadData.projectType}
 Mensaje: ${leadData.message}
 
 Nuestro equipo revisará tu solicitud y te contactará en las próximas 24-48 horas.
 
-Si tienes alguna pregunta urgente, no dudes en contactarnos directamente:
+Si tenés alguna pregunta urgente, no dudes en contactarnos directamente:
 Email: ${companyConfig.email}
 Teléfono: ${companyConfig.phone}
 
@@ -362,7 +362,7 @@ function generateConfirmationEmailHTML(leadData: LeadEmailData): string {
         <div class="content">
           <p>Hola <strong>${leadData.name}</strong>,</p>
           
-          <p>Gracias por contactar a <strong>DNBridge</strong>. Hemos recibido tu solicitud y nos pondremos en contacto contigo pronto.</p>
+          <p>Gracias por contactar a <strong>DNBridge</strong>. Hemos recibido tu solicitud y te respondemos pronto.</p>
           
           <div class="message">
             <p><strong>Tipo de proyecto:</strong> ${leadData.projectType}</p>
@@ -371,7 +371,7 @@ function generateConfirmationEmailHTML(leadData: LeadEmailData): string {
           
           <p>Nuestro equipo revisará tu solicitud y te contactará en las próximas 24-48 horas.</p>
           
-          <p>Si tienes alguna pregunta urgente, no dudes en contactarnos directamente:</p>
+          <p>Si tenés alguna pregunta urgente, no dudes en contactarnos directamente:</p>
           <ul>
             <li>Email: <a href="mailto:${companyConfig.email}">${companyConfig.email}</a></li>
             <li>Teléfono: <a href="tel:${companyConfig.phone.replace(/\s/g, '')}">${companyConfig.phone}</a></li>

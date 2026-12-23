@@ -12,6 +12,8 @@ module.exports = {
         'primary-blue': '#4F46E5',
         'brand-blue': '#8B85F0',
         'accent-orange': '#FF5C00',
+        // Fondo naranja para texto blanco: el de marca no llega al contraste mínimo (4,5:1)
+        'accent-orange-strong': '#C84800',
         'accent-violet': '#1A1060',
         'accent-yellow': '#FFB347',
         'light-gray': '#E8E8FF',
