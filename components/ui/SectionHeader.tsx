@@ -16,7 +16,7 @@ export default function SectionHeader({
   centered = true,
 }: SectionHeaderProps) {
   return (
-    <div className={`mb-16 ${centered ? 'text-center' : ''}`}>
+    <div className={`mb-8 md:mb-16 ${centered ? 'text-center' : ''}`}>
       <span className="section-badge mb-4">
         {badge}
       </span>
@@ -28,7 +28,7 @@ export default function SectionHeader({
         {title}
       </h2>
       <p
-        className={`max-w-2xl text-lg leading-relaxed ${centered ? 'mx-auto' : ''} ${
+        className={`max-w-2xl text-base md:text-lg leading-relaxed ${centered ? 'mx-auto' : ''} ${
           dark ? 'text-white/70' : 'text-dark-gray'
         }`}
       >

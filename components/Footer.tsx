@@ -22,18 +22,19 @@ const FOOTER_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-dark text-white pt-16 pb-24 border-t border-white/5">
+    <footer className="bg-primary-dark text-white pt-10 md:pt-16 pb-24 border-t border-white/5">
       <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          <div className="lg:col-span-1 flex flex-col items-start">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 md:gap-10 mb-8 md:mb-12">
+          <div className="col-span-2 md:col-span-1 flex flex-col items-start">
             <Link
               href="/"
               className="inline-flex -my-1 mb-1 transition-transform duration-300 hover:scale-105"
               aria-label="Volver al inicio"
             >
-              <BrandLogo className={brandConfig.logo.footerClassName} />
+              {/* El logo tiene mucho margen transparente: en el celular se recorta */}
+              <BrandLogo className={`max-md:-ml-10 max-md:!h-20 max-md:!w-56 max-md:!object-cover ${brandConfig.logo.footerClassName}`} />
             </Link>
-            <p className="text-white/50 mb-6 leading-relaxed text-sm max-w-xs -mt-1">
+            <p className="text-white/50 mb-6 leading-relaxed text-sm max-w-xs mt-2 md:-mt-1">
               Productos propios y proyectos a medida para distintos sectores e industrias.
             </p>
             <div className="flex gap-3">
@@ -92,7 +93,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-4">Contacto</h4>
             <ul className="space-y-3">
               <li>

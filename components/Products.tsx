@@ -6,7 +6,7 @@ import ProductCarousel from './ProductCarousel'
 
 export default function Products() {
   return (
-    <section id="productos" className="section-light py-24 md:py-32">
+    <section id="productos" className="section-light py-14 md:py-32">
       <div className="absolute inset-0 bg-mesh-light pointer-events-none" />
 
       <div className="container-custom relative z-10">

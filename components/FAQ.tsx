@@ -10,7 +10,7 @@ export default function FAQ() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="section-alt py-24 md:py-32">
+    <section id="faq" className="section-alt py-14 md:py-32">
       <div className="container-custom relative z-10">
         <AnimatedSection>
           <SectionHeader

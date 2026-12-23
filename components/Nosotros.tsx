@@ -7,7 +7,7 @@ import AnimatedSection from './ui/AnimatedSection'
 
 export default function Nosotros() {
   return (
-    <section id="nosotros" className="section-light py-24 md:py-32">
+    <section id="nosotros" className="section-light py-14 md:py-32">
       <div className="absolute inset-0 bg-mesh-light pointer-events-none" />
 
       <div className="container-custom relative z-10">
@@ -24,13 +24,13 @@ export default function Nosotros() {
           />
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8 max-w-6xl mx-auto">
           {aboutContent.sections.map((section, index) => (
             <AnimatedSection key={section.title} delay={index * 120} className="h-full">
-              <div className="glass-card p-8 md:p-10 h-full group hover:border-accent-violet/30">
-                <div className="flex items-center gap-4 mb-6">
+              <div className="glass-card p-5 md:p-10 h-full group hover:border-accent-violet/30">
+                <div className="flex items-center gap-4 mb-3 md:mb-6">
                   {section.icon && (
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-blue/20 to-accent-violet/10 flex items-center justify-center
+                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-primary-blue/20 to-accent-violet/10 flex items-center justify-center
                       group-hover:scale-110 transition-transform duration-500">
                       <Icon name={section.icon} className="text-primary-blue w-5 h-5" />
                     </div>
@@ -42,7 +42,7 @@ export default function Nosotros() {
                   {section.content.map((paragraph, pIndex) => (
                     <p
                       key={pIndex}
-                      className="text-dark-gray leading-relaxed"
+                      className="text-sm md:text-base text-dark-gray leading-relaxed"
                       dangerouslySetInnerHTML={{ __html: paragraph }}
                     />
                   ))}

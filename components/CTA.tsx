@@ -19,7 +19,7 @@ export default function CTA() {
   }
 
   return (
-    <section id="contacto" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="contacto" className="relative py-14 md:py-32 overflow-hidden">
       <div className="absolute inset-0 bg-primary-dark" />
       <div className="absolute inset-0 bg-mesh-dark pointer-events-none" />
       <div className="orb w-[600px] h-[600px] bg-primary-blue/15 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
