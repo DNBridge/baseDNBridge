@@ -5,7 +5,7 @@ import { brandConfig } from '@/config/brand'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: seoConfig.siteName,
-    short_name: 'DN Bridge',
+    short_name: 'DNBridge',
     description: seoConfig.defaultDescription,
     start_url: '/',
     display: 'standalone',
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: brandConfig.icon.src,
-        sizes: '512x512',
+        sizes: '192x192',
         type: 'image/png',
       },
       {

@@ -10,7 +10,12 @@ export default function CTA() {
   const { isOpen, openModal, closeModal, submitContact } = useContactModal()
 
   const scrollToNosotros = () => {
-    document.getElementById('nosotros')?.scrollIntoView({ behavior: 'smooth' })
+    const section = document.getElementById('nosotros')
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      window.location.assign('/#nosotros')
+    }
   }
 
   return (

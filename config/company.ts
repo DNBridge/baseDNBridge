@@ -21,10 +21,10 @@ export interface CompanyConfig {
 export const companyConfig: CompanyConfig = {
   name: 'DNBridge',
   email: 'contacto@dnbridge.site', // Email público de contacto (se muestra en footer y emails)
-  phone: '+54 (351) 81840650',
+  phone: '+54 9 351 818-4065',
   address: 'Córdoba, Argentina',
   phone2: '+55 (47) 988157843',
-  address2: 'Bombhinas,SC Brasil',
+  address2: 'Bombinhas, SC, Brasil',
   socialMedia: {
     linkedin: 'https://linkedin.com/company/dnbridge',
     github: 'https://github.com/dnbridge',

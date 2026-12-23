@@ -67,9 +67,12 @@ export default function HeaderClient({ logo }: HeaderClientProps) {
   }, [isMobileMenuOpen])
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setIsMobileMenuOpen(false)
+    const section = document.getElementById(id)
+    // En las páginas internas la sección no existe: el enlace lleva al inicio
+    if (!section) return
+    e.preventDefault()
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
@@ -88,7 +91,7 @@ export default function HeaderClient({ logo }: HeaderClientProps) {
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 onClick={(e) => scrollToSection(e, item.id)}
                 className={`nav-link ${activeSection === item.id ? 'nav-link-active' : ''}`}
               >
@@ -140,7 +143,7 @@ export default function HeaderClient({ logo }: HeaderClientProps) {
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={`/#${item.id}`}
                   onClick={(e) => scrollToSection(e, item.id)}
                   className={`flex items-center justify-between py-3 px-4 rounded-xl text-base font-medium transition-all duration-300 ${
                     activeSection === item.id

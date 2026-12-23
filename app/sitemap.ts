@@ -1,15 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { seoConfig } from '@/config/seo'
+import { absoluteUrl, seoConfig } from '@/config/seo'
+import { servicePagePath, servicePages } from '@/config/servicePages'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-
   return [
-    {
-      url: seoConfig.siteUrl,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
+    { url: seoConfig.siteUrl },
+    ...servicePages.map((page) => ({ url: absoluteUrl(servicePagePath(page)) })),
   ]
 }

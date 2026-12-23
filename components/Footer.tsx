@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { companyConfig } from '@/config/company'
+import { servicePagePath, servicePages } from '@/config/servicePages'
 import { brandConfig } from '@/config/brand'
 import Icon from './ui/Icon'
 import SocialIcon from './ui/SocialIcon'
@@ -6,18 +8,15 @@ import BrandLogo from './BrandLogo'
 
 const FOOTER_LINKS = {
   servicios: [
-    { label: 'Desarrollo Web', href: '#servicios' },
-    { label: 'Apps Móviles', href: '#servicios' },
-    { label: 'Backend & APIs', href: '#servicios' },
-    { label: 'UI/UX Design', href: '#servicios' },
-    { label: 'DevOps & Cloud', href: '#servicios' },
-    { label: 'Productos Propios', href: '#productos' },
+    ...servicePages.map((page) => ({ label: page.label, href: servicePagePath(page) })),
+    { label: 'Todos los servicios', href: '/#servicios' },
+    { label: 'Productos propios', href: '/#productos' },
   ],
   empresa: [
-    { label: 'Sobre Nosotros', href: '#nosotros' },
-    { label: 'Tecnologías', href: '#tecnologias' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Sobre Nosotros', href: '/#nosotros' },
+    { label: 'Tecnologías', href: '/#tecnologias' },
+    { label: 'FAQ', href: '/#faq' },
+    { label: 'Contacto', href: '/#contacto' },
   ],
 }
 
@@ -27,13 +26,13 @@ export default function Footer() {
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div className="lg:col-span-1 flex flex-col items-start">
-            <a
-              href="#"
+            <Link
+              href="/"
               className="inline-flex -my-1 mb-1 transition-transform duration-300 hover:scale-105"
               aria-label="Volver al inicio"
             >
               <BrandLogo className={brandConfig.logo.footerClassName} />
-            </a>
+            </Link>
             <p className="text-white/50 mb-6 leading-relaxed text-sm max-w-xs -mt-1">
               Productos propios y proyectos a medida para distintos sectores e industrias.
             </p>

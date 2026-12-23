@@ -1,6 +1,8 @@
 'use client'
 
 import { services } from '@/config/content'
+import Link from 'next/link'
+import { servicePagePath, servicePages } from '@/config/servicePages'
 import Icon from './ui/Icon'
 import SectionHeader from './ui/SectionHeader'
 import AnimatedSection from './ui/AnimatedSection'
@@ -54,6 +56,22 @@ export default function Services() {
             </AnimatedSection>
           ))}
         </div>
+
+        <nav aria-label="Más sobre nuestros servicios" className="mt-12">
+          <ul className="flex flex-col md:flex-row md:justify-center gap-4 md:gap-10">
+            {servicePages.map((page) => (
+              <li key={page.slug}>
+                <Link
+                  href={servicePagePath(page)}
+                  className="inline-flex items-center font-semibold text-white hover:text-brand-blue transition-colors"
+                >
+                  {page.label}
+                  <Icon name="fas fa-arrow-right" className="ml-2 w-4 h-4 text-accent-orange" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

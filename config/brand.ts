@@ -12,7 +12,7 @@ export const brandConfig = {
   colors: brandColors,
   logo: {
     src: '/images/dnbridge-logo-nav.png',
-    alt: 'DN Bridge - Software Factory',
+    alt: 'DNBridge - Software Factory',
     width: 320,
     height: 320,
     headerClassName: 'h-16 sm:h-[4.25rem] md:h-[4.75rem] lg:h-20 w-auto object-contain',

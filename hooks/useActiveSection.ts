@@ -6,6 +6,11 @@ export function useActiveSection(sectionIds: string[]) {
   const [activeSection, setActiveSection] = useState(sectionIds[0] ?? '')
 
   useEffect(() => {
+    if (!sectionIds.some((id) => document.getElementById(id))) {
+      setActiveSection('')
+      return
+    }
+
     const observers: IntersectionObserver[] = []
 
     sectionIds.forEach((id) => {

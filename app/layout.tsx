@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { ToastProvider } from '@/contexts/ToastContext'
 import { ToastContainer } from '@/components/ToastContainer'
+import SiteAnalytics from '@/components/SiteAnalytics'
 import { buildRootMetadata, seoConfig } from '@/config/seo'
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' })
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {children}
           <ToastContainer />
         </ToastProvider>
+        <SiteAnalytics />
       </body>
     </html>
   )

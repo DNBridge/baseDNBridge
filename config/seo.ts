@@ -2,14 +2,16 @@ import type { Metadata } from 'next'
 import { brandConfig } from './brand'
 import { companyConfig } from './company'
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dnbridge.site').replace(/\/$/, '')
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.dnbridge.site').replace(/\/$/, '')
 
 export const seoConfig = {
   siteUrl,
-  siteName: 'DN Bridge',
+  siteName: 'DNBridge',
+  // Otras formas de escribir la marca, para que Google las reconozca
+  alternateNames: ['DN Bridge', 'dnbridge.site'],
   legalName: companyConfig.name,
-  defaultTitle: 'DN Bridge — Software Factory | Desarrollo Web y Apps a Medida',
-  titleTemplate: '%s | DN Bridge',
+  defaultTitle: 'DNBridge — Software Factory | Desarrollo Web y Apps a Medida',
+  titleTemplate: '%s | DNBridge',
   defaultDescription:
     'Software factory en Argentina y Brasil. Desarrollamos MVPs, plataformas web, apps móviles, APIs e integraciones con metodología ágil. Consulta gratuita.',
   keywords: [
@@ -31,10 +33,10 @@ export const seoConfig = {
   locale: 'es_AR',
   language: 'es',
   ogImage: {
-    path: '/images/dnbridge-logo.png',
+    path: '/images/dnbridge-og.png',
     width: 1200,
     height: 630,
-    alt: 'DN Bridge — Software Factory',
+    alt: 'DNBridge — Software Factory',
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
@@ -121,6 +123,24 @@ export function buildRootMetadata(overrides?: Metadata): Metadata {
     manifest: '/manifest.webmanifest',
     ...(verification ? { verification } : {}),
     ...overrides,
+  }
+}
+
+interface PageMetadataInput {
+  title: string
+  description: string
+  url: string
+}
+
+export function buildPageMetadata({ title, description, url }: PageMetadataInput): Metadata {
+  const { openGraph, twitter } = buildRootMetadata()
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { ...openGraph, title, description, url },
+    twitter: { ...twitter, title, description },
   }
 }
 

@@ -1,5 +1,6 @@
 import { faqs, heroContent, services } from '@/config/content'
 import { companyConfig } from '@/config/company'
+import { servicePagePath, type ServicePage } from '@/config/servicePages'
 import { seoConfig, absoluteUrl } from '@/config/seo'
 
 function stripHtml(text: string): string {
@@ -14,6 +15,7 @@ export function buildOrganizationSchema() {
     '@type': 'Organization',
     '@id': `${seoConfig.siteUrl}/#organization`,
     name: seoConfig.siteName,
+    alternateName: seoConfig.alternateNames,
     legalName: seoConfig.legalName,
     url: seoConfig.siteUrl,
     logo: absoluteUrl('/images/dnbridge-logo-nav.png'),
@@ -50,6 +52,7 @@ export function buildWebSiteSchema() {
     '@type': 'WebSite',
     '@id': `${seoConfig.siteUrl}/#website`,
     name: seoConfig.siteName,
+    alternateName: seoConfig.alternateNames,
     url: seoConfig.siteUrl,
     description: seoConfig.defaultDescription,
     inLanguage: seoConfig.language,
@@ -113,6 +116,36 @@ export function buildFaqSchema() {
       },
     })),
   }
+}
+
+export function buildServicePageJsonLd(page: ServicePage) {
+  const url = absoluteUrl(servicePagePath(page))
+
+  return [
+    buildOrganizationSchema(),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: page.title,
+      description: page.metaDescription,
+      url,
+      provider: { '@id': `${seoConfig.siteUrl}/#organization` },
+      areaServed: [
+        { '@type': 'Country', name: 'Argentina' },
+        { '@type': 'Country', name: 'Brasil' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: seoConfig.siteUrl },
+        { '@type': 'ListItem', position: 2, name: page.label, item: url },
+      ],
+    },
+  ]
 }
 
 export function buildHomeJsonLd() {
