@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { companyConfig } from '@/config/company'
 import { servicePagePath, servicePages } from '@/config/servicePages'
 import { brandConfig } from '@/config/brand'
+import { privacyPage, termsPage } from '@/config/legal'
 import Icon from './ui/Icon'
 import SocialIcon from './ui/SocialIcon'
 import BrandLogo from './BrandLogo'
@@ -138,8 +139,8 @@ export default function Footer() {
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-sm">
           <p>&copy; {new Date().getFullYear()} DNBridge. Todos los derechos reservados.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white/70 transition-colors">Política de Privacidad</a>
-            <a href="#" className="hover:text-white/70 transition-colors">Términos de Servicio</a>
+            <Link href={privacyPage.path} className="hover:text-white/70 transition-colors">Política de Privacidad</Link>
+            <Link href={termsPage.path} className="hover:text-white/70 transition-colors">Términos de Servicio</Link>
           </div>
         </div>
       </div>

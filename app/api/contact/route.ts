@@ -17,6 +17,7 @@ const contactSchema = z.object({
   projectType: z.string().min(3),
   message: z.string().min(10),
   budget: z.string().optional(),
+  privacyAccepted: z.literal(true),
   website: z.string().max(0).optional(), // Honeypot
 })
 

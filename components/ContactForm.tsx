@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useState } from 'react'
 import { useToast } from '@/contexts/ToastContext'
+import { privacyPage } from '@/config/legal'
 import Icon from './ui/Icon'
 
 const contactSchema = z.object({
@@ -15,6 +16,7 @@ const contactSchema = z.object({
   projectType: z.string().min(3, 'Contanos qué tipo de proyecto es (mínimo 3 caracteres)'),
   message: z.string().min(10, 'El mensaje debe tener al menos 10 caracteres'),
   budget: z.string().optional(),
+  privacyAccepted: z.boolean().refine((value) => value, 'Para enviar la consulta tenés que aceptar la Política de Privacidad'),
   website: z.string().max(0, 'Este campo debe estar vacío').optional(),
 })
 
@@ -167,6 +169,34 @@ export default function ContactForm({ onSubmit, onSuccess }: ContactFormProps) {
           placeholder="Contanos sobre tu proyecto..."
         />
         {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>}
+      </div>
+
+      <div>
+        <label htmlFor="privacyAccepted" className="flex items-start gap-3 text-sm text-primary-dark">
+          <input
+            type="checkbox"
+            id="privacyAccepted"
+            {...register('privacyAccepted')}
+            aria-invalid={Boolean(errors.privacyAccepted)}
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary-blue"
+          />
+          <span>
+            Leí la{' '}
+            <a
+              href={privacyPage.path}
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-primary-blue underline"
+            >
+              Política de Privacidad
+            </a>{' '}
+            y acepto que usen mis datos para responderme, incluso en servidores fuera de mi país.{' '}
+            <span className="text-accent-orange">*</span>
+          </span>
+        </label>
+        {errors.privacyAccepted && (
+          <p className="mt-1 text-sm text-red-500">{errors.privacyAccepted.message}</p>
+        )}
       </div>
 
       {submitError && (
