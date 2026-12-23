@@ -69,7 +69,7 @@ export default function ContactModal({ isOpen, onClose, onSubmit }: ContactModal
           <div>
             <h2 className="text-2xl font-bold text-primary-dark">Contactanos</h2>
             <p className="text-sm text-dark-gray mt-1">
-              Completa el formulario y nos pondremos en contacto contigo pronto
+              Completá el formulario y te respondemos pronto
             </p>
           </div>
           <button

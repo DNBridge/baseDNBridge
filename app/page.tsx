@@ -9,6 +9,7 @@ import Nosotros from '@/components/Nosotros'
 import FAQ from '@/components/FAQ'
 import CTA from '@/components/CTA'
 import Footer from '@/components/Footer'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import { HomeJsonLd } from '@/components/JsonLd'
 import { seoConfig } from '@/config/seo'
 
@@ -36,6 +37,7 @@ export default function Home() {
         <CTA />
         <Footer />
       </main>
+      <WhatsAppButton />
     </>
   )
 }

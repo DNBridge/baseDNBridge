@@ -22,7 +22,7 @@ const FOOTER_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-dark text-white pt-16 pb-8 border-t border-white/5">
+    <footer className="bg-primary-dark text-white pt-16 pb-24 border-t border-white/5">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div className="lg:col-span-1 flex flex-col items-start">

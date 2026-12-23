@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import CTA from '@/components/CTA'
 import Footer from '@/components/Footer'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import Icon from '@/components/ui/Icon'
 import { JsonLd } from '@/components/JsonLd'
 import { buildServicePageJsonLd } from '@/lib/seo/json-ld'
@@ -138,6 +139,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         <CTA />
         <Footer />
       </main>
+      <WhatsAppButton />
     </>
   )
 }

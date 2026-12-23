@@ -8,6 +8,7 @@ export interface CompanyConfig {
   email: string
   phone: string
   phone2: string
+  whatsapp: string
   address: string
   address2: string
   socialMedia: {
@@ -23,6 +24,7 @@ export const companyConfig: CompanyConfig = {
   email: 'contacto@dnbridge.site', // Email público de contacto (se muestra en footer y emails)
   phone: '+54 9 351 818-4065',
   address: 'Córdoba, Argentina',
+  whatsapp: '5493518184065', // Solo dígitos, con código de país
   phone2: '+55 (47) 988157843',
   address2: 'Bombinhas, SC, Brasil',
   socialMedia: {
