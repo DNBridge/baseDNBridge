@@ -38,16 +38,17 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { icon: 'fab fa-linkedin-in' as const, url: companyConfig.socialMedia.linkedin },
-                { icon: 'fab fa-twitter' as const, url: companyConfig.socialMedia.twitter },
-                { icon: 'fab fa-github' as const, url: companyConfig.socialMedia.github },
-                { icon: 'fab fa-instagram' as const, url: companyConfig.socialMedia.instagram },
+                { icon: 'fab fa-linkedin-in' as const, label: 'LinkedIn', url: companyConfig.socialMedia.linkedin },
+                { icon: 'fab fa-twitter' as const, label: 'X', url: companyConfig.socialMedia.twitter },
+                { icon: 'fab fa-github' as const, label: 'GitHub', url: companyConfig.socialMedia.github },
+                { icon: 'fab fa-instagram' as const, label: 'Instagram', url: companyConfig.socialMedia.instagram },
               ]
                 .filter((s) => s.url)
                 .map((social) => (
                   <a
                     key={social.icon}
                     href={social.url!}
+                    aria-label={`DNBridge en ${social.label}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center
