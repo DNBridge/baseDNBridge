@@ -41,8 +41,10 @@ export interface ProductSlide {
   caption: string
   src: string
   alt: string
-  // Parte de la captura que se ve en el celular, donde se recorta para que se lea
-  mobilePosition: string
+  // Captura propia para el celular. Si no hay, se recorta la de escritorio
+  mobileSrc?: string
+  // Parte de la captura de escritorio que se ve en el celular
+  mobilePosition?: string
 }
 
 export interface Product {
@@ -55,6 +57,7 @@ export interface Product {
   url?: string
   linkLabel?: string
   slides?: ProductSlide[]
+  slidesNote?: string
 }
 
 export interface AboutSection {
@@ -244,37 +247,52 @@ export const products: Product[] = [
     statusLabel: 'Producto propio',
     url: 'https://bourgi.app',
     linkLabel: 'Conocer Bourgi',
-    // Capturas de 1440x900 o de la misma proporción (16:10)
+    // Capturas de escritorio en proporción 16:10
     slides: [
       {
+        label: 'Inicio',
+        caption: 'El día de la clínica en una pantalla: turnos, internaciones y caja.',
+        src: '/images/productos/bourgi-inicio.webp',
+        alt: 'Inicio de Bourgi con los turnos del día, las internaciones activas y los recordatorios',
+        mobileSrc: '/images/productos/bourgi-celular-inicio.webp',
+      },
+      {
         label: 'Agenda',
-        caption: 'Los turnos del día por profesional, con reservas online y avisos de alergias.',
-        src: '/images/productos/bourgi-agenda.webp',
+        caption: 'Los turnos de cada profesional, con su estado y avisos de alergias.',
+        src: '/images/productos/bourgi-agenda-dia.webp',
         alt: 'Agenda diaria de Bourgi con los turnos de tres profesionales',
-        mobilePosition: '35% 0',
+        mobileSrc: '/images/productos/bourgi-celular-agenda.webp',
       },
       {
-        label: 'Pacientes',
-        caption: 'La ficha de cada paciente, con alergias, peso, signos y estado de cuenta.',
-        src: '/images/productos/bourgi-paciente.webp',
-        alt: 'Ficha de un paciente en Bourgi con sus alergias y la evolución del peso',
-        mobilePosition: '35% 0',
+        label: 'Historia clínica',
+        caption: 'La ficha de cada paciente, con consultas, alergias, peso y vacunas.',
+        src: '/images/productos/bourgi-historia-clinica.webp',
+        alt: 'Ficha de un paciente en Bourgi con su última consulta y la evolución del peso',
+        mobilePosition: '30% 0',
       },
       {
-        label: 'Consulta con IA',
-        caption: 'El veterinario dicta la consulta, la IA arma el borrador y él lo revisa.',
-        src: '/images/productos/bourgi-consulta-ia.webp',
-        alt: 'Nueva consulta en Bourgi con dictado por voz y copiloto de IA',
-        mobilePosition: '35% 0',
+        label: 'Asistente con IA',
+        caption: 'Resume la historia del paciente y muestra de qué registros sale cada dato.',
+        src: '/images/productos/bourgi-asistente-ia.webp',
+        alt: 'Asistente con IA de Bourgi con un resumen de ejemplo de un paciente',
+        mobilePosition: '100% 0',
+      },
+      {
+        label: 'Internación',
+        caption: 'Cada paciente internado, con su estado, tratamiento y próximos controles.',
+        src: '/images/productos/bourgi-internacion.webp',
+        alt: 'Tablero de internación de Bourgi con tres pacientes',
+        mobileSrc: '/images/productos/bourgi-celular-internacion.webp',
       },
       {
         label: 'Caja',
-        caption: 'Movimientos, medios de pago y cobros pendientes en una sola pantalla.',
-        src: '/images/productos/bourgi-caja.webp',
+        caption: 'Ventas, medios de pago, facturas y cobros pendientes del día.',
+        src: '/images/productos/bourgi-caja-dia.webp',
         alt: 'Caja diaria de Bourgi con los movimientos y los cobros pendientes',
-        mobilePosition: '35% 0',
+        mobilePosition: '30% 0',
       },
     ],
+    slidesNote: 'Pantallas de la aplicación con datos y respuestas de ejemplo.',
   },
   {
     name: 'Software para consultorios',

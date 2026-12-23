@@ -9,9 +9,10 @@ const AUTOPLAY_MS = 5000
 interface ProductCarouselProps {
   slides: ProductSlide[]
   productName: string
+  note?: string
 }
 
-export default function ProductCarousel({ slides, productName }: ProductCarouselProps) {
+export default function ProductCarousel({ slides, productName, note }: ProductCarouselProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -88,7 +89,7 @@ export default function ProductCarousel({ slides, productName }: ProductCarousel
             type="button"
             onClick={() => selectSlide(index)}
             aria-current={active === index}
-            className={`px-4 md:px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-300 ${
+            className={`px-3 md:px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-300 ${
               active === index
                 ? 'bg-primary-blue text-white'
                 : 'bg-white text-primary-dark hover:bg-color-3'
@@ -117,13 +118,23 @@ export default function ProductCarousel({ slides, productName }: ProductCarousel
               className="relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-[16/10]"
               aria-hidden={active !== index}
             >
+              {slide.mobileSrc && (
+                <Image
+                  src={slide.mobileSrc}
+                  alt={slide.alt}
+                  fill
+                  sizes="100vw"
+                  quality={90}
+                  className="object-cover object-top md:hidden"
+                />
+              )}
               <Image
                 src={slide.src}
                 alt={slide.alt}
                 fill
                 sizes="(min-width: 768px) 1140px, 620px"
                 quality={90}
-                className="object-cover"
+                className={`object-cover ${slide.mobileSrc ? 'hidden md:block' : ''}`}
                 style={{ objectPosition: slide.mobilePosition }}
               />
             </div>
@@ -132,9 +143,12 @@ export default function ProductCarousel({ slides, productName }: ProductCarousel
       </div>
 
       <div className="mt-5 flex items-start md:items-center justify-between gap-4">
-        <p className="text-sm md:text-base text-dark-gray min-h-[2.5rem] md:min-h-0">
-          {slides[active].caption}
-        </p>
+        <div>
+          <p className="text-sm md:text-base text-dark-gray min-h-[3.75rem] md:min-h-0">
+            {slides[active].caption}
+          </p>
+          {note && <p className="mt-1 text-xs text-dark-gray">{note}</p>}
+        </div>
         <button
           type="button"
           onClick={() => setPlaying((current) => !current)}
