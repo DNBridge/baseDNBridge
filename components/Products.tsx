@@ -70,7 +70,11 @@ export default function Products() {
 
                 {product.slides && (
                   <div className="mt-10">
-                    <ProductCarousel slides={product.slides} productName={product.name} />
+                    <ProductCarousel
+                      slides={product.slides}
+                      productName={product.name}
+                      note={product.slidesNote}
+                    />
                   </div>
                 )}
               </article>
